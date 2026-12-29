@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="scan_done">
+        <item quantity="one">Готово. Перевірено %1$d номер.</item>
+        <item quantity="few">Готово. Перевірено %1$d номери.</item>
+        <item quantity="many">Готово. Перевірено %1$d номерів.</item>
+        <item quantity="other">Готово. Перевірено номерів: %1$d.</item>
+    </plurals>
+</resources>

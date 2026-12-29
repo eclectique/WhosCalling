@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Call state (ringing / answered / ended). -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- Lets the PHONE_STATE broadcast carry the caller's number (Android 9+). -->
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <!-- Optional: numbers saved in contacts are not looked up on the website. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- Android 13+: lets the app post the "missed call: who and how risky" notification. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The result card is drawn on top of the incoming-call screen. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- In-app updates: hands a downloaded, verified release to Android's installer (the user confirms every install). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Keeps the once-a-day background job (update notice, weekly summary) scheduled after a restart of the phone. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <application
+        android:name=".WhoCallsApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Long-press on the launcher icon: pause 1 h, scan, statistics, diagnostics. -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".DemoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ScanActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".DiagnosticsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".StatsActivity"
+            android:exported="false" />
+
+
+        <!-- Target of the "Pause 1 h" shortcut: no screen, toggles the pause and closes. -->
+        <activity
+            android:name=".QuickActionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <!-- System broadcast (sent by the telephony stack), hence exported. -->
+        <receiver
+            android:name=".PhoneStateReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Most reliable source of the incoming number once the user grants the
+             "caller ID & spam app" role. It rejects only what the user asked to block. -->
+        <service
+            android:name=".WhoCallsScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
+        <!-- Quick-settings tile that pauses / resumes the automatic blocking rules. -->
+        <service
+            android:name=".ProtectionTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_shield"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Notification buttons: block / allow a number straight from the shade. -->
+        <receiver
+            android:name=".CallActionReceiver"
+            android:exported="false" />
+
+        <!-- Answers of Android's package installer during an in-app update. -->
+        <receiver
+            android:name=".UpdateInstallReceiver"
+            android:exported="false" />
+
+        <!-- Home-screen widget: shows whether automatic blocking is active, a tap pauses / resumes it. Not exported: the
+             widget broadcasts come from the system, which reaches a receiver that other apps cannot call. -->
+        <receiver
+            android:name=".ProtectionWidget"
+            android:exported="false"
+            android:label="@string/tile_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_protection_info" />
+        </receiver>
+
+        <!-- The widget's tap. Not exported, so no other app can pause the protection. -->
+        <receiver
+            android:name=".ProtectionToggleReceiver"
+            android:exported="false" />
+
+        <!-- The once-a-day background job: a notice about a new version, the weekly summary. -->
+        <service
+            android:name=".MaintenanceJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <service
+            android:name=".ProxyRefreshService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+    </application>
+</manifest>

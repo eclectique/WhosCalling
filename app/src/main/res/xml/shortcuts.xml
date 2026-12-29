@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="pause"
+        android:enabled="true"
+        android:icon="@drawable/ic_shield"
+        android:shortcutLongLabel="@string/shortcut_pause_long"
+        android:shortcutShortLabel="@string/shortcut_pause">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="ua.antispam.whocalls.QuickActionActivity"
+            android:targetPackage="ua.antispam.whocalls" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="scan"
+        android:enabled="true"
+        android:icon="@drawable/ic_call_missed"
+        android:shortcutShortLabel="@string/shortcut_scan">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="ua.antispam.whocalls.ScanActivity"
+            android:targetPackage="ua.antispam.whocalls" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="stats"
+        android:enabled="true"
+        android:icon="@drawable/ic_history"
+        android:shortcutShortLabel="@string/shortcut_stats">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="ua.antispam.whocalls.StatsActivity"
+            android:targetPackage="ua.antispam.whocalls" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="diagnostics"
+        android:enabled="true"
+        android:icon="@drawable/ic_check_circle"
+        android:shortcutShortLabel="@string/shortcut_diag">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="ua.antispam.whocalls.DiagnosticsActivity"
+            android:targetPackage="ua.antispam.whocalls" />
+    </shortcut>
+</shortcuts>

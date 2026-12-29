@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light palette: cool paper, deep navy ink, teal accent. The dark twin lives in values-night. -->
+<resources>
+    <color name="bg">#EDF2F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface2">#E6EDF5</color>
+    <color name="stroke">#D6E0EC</color>
+    <color name="text_primary">#0B1424</color>
+    <color name="text_secondary">#55657D</color>
+
+    <color name="primary">#0B8A82</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_soft">#D5F0EC</color>
+
+    <color name="ok">#15803D</color>
+    <color name="warn">#B45309</color>
+
+    <!-- Header card gradient (the same in both themes). -->
+    <color name="hero_start">#0B1B33</color>
+    <color name="hero_mid">#123A63</color>
+    <color name="hero_end">#0E8F86</color>
+</resources>

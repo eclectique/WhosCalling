@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same shield and handset as the color icon, with the handset cut out for launcher tinting. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="2"
+        android:scaleY="2"
+        android:translateX="30"
+        android:translateY="30">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12L21,5l-9,-4z M9.041,11.7345c0.792,1.5565 2.068,2.827 3.6245,3.6245l1.21,-1.21c0.1485,-0.1485 0.3685,-0.198 0.561,-0.132 0.616,0.2035 1.2815,0.3135 1.9635,0.3135 0.3025,0 0.55,0.2475 0.55,0.55V16.8c0,0.3025 -0.2475,0.55 -0.55,0.55 -5.1645,0 -9.35,-4.1855 -9.35,-9.35 0,-0.3025 0.2475,-0.55 0.55,-0.55h1.925c0.3025,0 0.55,0.2475 0.55,0.55 0,0.6875 0.11,1.3475 0.3135,1.9635 0.0605,0.1925 0.0165,0.407 -0.1375,0.561l-1.21,1.21z" />
+    </group>
+</vector>

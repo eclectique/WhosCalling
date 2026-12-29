@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.log
+.idea/
+dist/
+# Private real-page test captures; provenance is kept beside each local fixture set.
+test-fixtures/
+# Signing material never belongs in the project (it lives in %USERPROFILE%\.antispam-signing)
+signing/
+*.jks
+*.keystore
+*.keystore.backup
+keystore.properties
