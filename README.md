@@ -4,7 +4,7 @@ An Android caller-ID and call-blocking app for Ukrainian numbers. While the phon
 public directory [telefonnyjdovidnyk.com.ua](https://www.telefonnyjdovidnyk.com.ua) and shows a card over the call screen: how
 dangerous the caller is, who owns the number and what other people wrote about it.
 
-**[Download the latest APK](https://github.com/eclectique/whoscalling-releases/releases/latest)** · [Changelog](CHANGELOG.md) · [Українською](#українською)
+**[Download the latest APK](https://github.com/eclectique/WhosCalling/releases/latest)** · [Changelog](CHANGELOG.md) · [Українською](#українською)
 
 - Android 10 or newer, about 400 KB, interface in Ukrainian and English
 - No ads, no accounts, no analytics, no third-party libraries in the app
@@ -39,7 +39,7 @@ dangerous the caller is, who owns the number and what other people wrote about i
 
 ## Installation
 
-1. Download `AntiSpam-Android-vX.Y.Z.apk` from [Releases](https://github.com/eclectique/whoscalling-releases/releases/latest) and open it. Android asks you to allow installs from the browser or file manager. On Samsung phones, *Auto Blocker* may have to be off during the installation.
+1. Download `AntiSpam-Android-vX.Y.Z.apk` from [Releases](https://github.com/eclectique/WhosCalling/releases/latest) and open it. Android asks you to allow installs from the browser or file manager. On Samsung phones, *Auto Blocker* may have to be off during the installation.
 2. Open the app and follow the setup list:
 
 | Access | Needed for |
@@ -134,7 +134,7 @@ with `tools/release-cert.sha256`, so put the SHA-256 of your own certificate the
 - Історія дзвінків, статистика, сканування журналу, резервна копія налаштувань, оновлення з цього репозиторію.
 - Без реклами, облікових записів і аналітики. Телефон залишає лише сам номер у запиті до довідника; контакти й винятки не надсилаються.
 
-**Встановлення:** завантажте APK з [останнього релізу](https://github.com/eclectique/whoscalling-releases/releases/latest), відкрийте його й
+**Встановлення:** завантажте APK з [останнього релізу](https://github.com/eclectique/WhosCalling/releases/latest), відкрийте його й
 пройдіть список кроків у додатку. Потрібен Android 10 або новіший. На Samsung на час встановлення може знадобитися вимкнути *Auto Blocker*.
 
 Проєкт не пов'язаний із сайтом-довідником; оцінки й коментарі пишуть його відвідувачі, тож вони можуть бути хибними.

@@ -53,9 +53,17 @@ internal sealed interface UpdateOutcome {
  * repository's own download address.
  */
 internal object UpdateChecker {
-    const val REPO = "eclectique/whoscalling-releases"
-    const val API_URL = "https://api.github.com/repos/$REPO/releases/latest"
+    const val REPO = "eclectique/WhosCalling"
+
+    /**
+     * The repository by its permanent number, not its name: after a rename GitHub answers the old name with a redirect, which
+     * is refused here, so versions up to 0.12.7 stopped seeing updates when the repository was renamed.
+     */
+    const val API_URL = "https://api.github.com/repositories/1423340157/releases/latest"
     const val DOWNLOAD_PREFIX = "https://github.com/$REPO/releases/download/"
+
+    /** The names this repository has had; its files are listed under the current one. */
+    private val DOWNLOAD_PREFIXES = listOf(DOWNLOAD_PREFIX, "https://github.com/eclectique/whoscalling-releases/releases/download/")
     private const val MAX_BODY_BYTES = 1_000_000
     private const val MAX_NOTES_CHARS = 4_000
 
@@ -67,7 +75,7 @@ internal object UpdateChecker {
 
     internal fun validArtifact(version: String, name: String, url: String): Boolean =
         TAG.matches("v$version") && APK_NAME.matchEntire(name)?.groupValues?.get(1) == version &&
-            url == "${DOWNLOAD_PREFIX}v$version/$name"
+            DOWNLOAD_PREFIXES.any { url == "${it}v$version/$name" }
 
     /** The release described by GitHub's "latest release" answer, or null when it is not an installable release of this app. */
     fun parseRelease(json: String): ReleaseInfo? {

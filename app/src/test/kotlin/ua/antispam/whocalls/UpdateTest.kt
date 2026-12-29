@@ -63,6 +63,15 @@ class UpdateTest {
     }
 
     @Test
+    fun aReleaseIsAcceptedUnderEveryNameOfThisRepositoryAndUnderNoOther() {
+        fun at(repo: String) = UpdateChecker.parseRelease(releaseJson(url = "https://github.com/$repo/releases/download/v0.9.1/AntiSpam-Android-v0.9.1.apk"))
+        assertNotNull(at("eclectique/WhosCalling"))
+        assertNotNull(at("eclectique/whoscalling-releases")) // the name before the rename
+        assertNull(at("eclectique/another-app"))
+        assertNull(at("someone/WhosCalling"))
+    }
+
+    @Test
     fun withoutGitHubsDigestTheHashFromTheNotesIsUsed() {
         assertEquals("b".repeat(64), UpdateChecker.parseRelease(releaseJson(digest = null))!!.sha256)
         assertEquals("b".repeat(64), UpdateChecker.parseRelease(releaseJson(digest = "md5:123"))!!.sha256)
@@ -118,7 +127,7 @@ class UpdateTest {
     fun theCheckAsksTheReleasesRepositoryOnly() {
         var asked = ""
         UpdateChecker.check("0.9.0") { url -> asked = url; UpdateChecker.Http(404, "") }
-        assertEquals("https://api.github.com/repos/eclectique/whoscalling-releases/releases/latest", asked)
+        assertEquals("https://api.github.com/repositories/1423340157/releases/latest", asked) // by number: survives a rename
     }
 
     @Test

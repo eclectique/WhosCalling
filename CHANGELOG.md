@@ -4,6 +4,7 @@ Release notes per version.
 
 ## v0.12.8
 
+- In-app updates work again: the releases repository was renamed, and earlier versions could no longer read it. Versions up to 0.12.7 cannot see this update, so install it by hand once.
 - A second call that rings during a conversation and is missed or declined is now reported as missed instead of being recorded as answered (needs call-log access).
 - Tapping a widget or a "Resume" button that still showed an expired pause no longer switches protection off for another hour. The widget now redraws when the pause ends.
 - A blocklisted number that still rings because the caller-ID role is missing gets its warning card and history entry again.
